@@ -1,0 +1,115 @@
+ <style>
+        :root {
+            --color-east: #ca8a04; /* Yellow-600 */
+            --color-south: #b91c1c; /* Red-700 */
+            --color-west: #18181b; /* Zinc-900 */
+            --color-north: #e7e5e4; /* Stone-200 */
+            --bg-dark: #0f0f0f;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: #e5e5e5;
+            font-family: 'Newsreader', serif;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .nav-label {
+            font-family: 'Cinzel', serif;
+        }
+
+        /* Geometric Pattern Bar */
+        .geo-border {
+            width: 100%;
+            height: 20px;
+            background-image: linear-gradient(45deg, #b91c1c 25%, transparent 25%), 
+                              linear-gradient(-45deg, #b91c1c 25%, transparent 25%), 
+                              linear-gradient(45deg, transparent 75%, #ca8a04 75%), 
+                              linear-gradient(-45deg, transparent 75%, #ca8a04 75%);
+            background-size: 20px 20px;
+            opacity: 0.8;
+            margin-bottom: 2rem;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+
+        /* Section Visibility Management */
+        .content-section {
+            display: none;
+            min-height: 100vh;
+        }
+        
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        #landing-page {
+            display: block;
+        }
+
+        #landing-page.hidden {
+            display: none;
+        }
+
+        /* Medicine Wheel Grid */
+        .wheel-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .wheel-card {
+            position: relative;
+            height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border: 4px solid #262626;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            overflow: hidden;
+        }
+
+        .wheel-card:hover {
+            transform: scale(1.02);
+            border-color: white;
+            z-index: 10;
+        }
+
+        .wheel-east { background-color: var(--color-east); color: #2a1b00; }
+        .wheel-south { background-color: var(--color-south); color: #fee2e2; }
+        .wheel-west { background-color: var(--color-west); color: #f4f4f5; border-color: #52525b; }
+        .wheel-north { background-color: var(--color-north); color: #1c1917; }
+
+        /* Typography Utilities */
+        .drop-cap::first-letter {
+            float: left;
+            font-size: 3.5rem;
+            line-height: 0.8;
+            font-weight: bold;
+            margin-right: 0.5rem;
+            margin-top: 0.2rem;
+        }
+
+        /* SVG Feather Animation */
+        .feather-icon {
+            opacity: 0.3;
+            transition: opacity 0.3s ease;
+        }
+        .wheel-card:hover .feather-icon {
+            opacity: 1;
+        }
+
+    </style>
