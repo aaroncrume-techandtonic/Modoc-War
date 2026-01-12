@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Lava Beds Tragedy: An Indigenous History</title>
+    <!-- Tailwind CSS for layout -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --color-east: #ca8a04; /* Yellow-600 */
+            --color-south: #b91c1c; /* Red-700 */
+            --color-west: #18181b; /* Zinc-900 */
+            --color-north: #e7e5e4; /* Stone-200 */
+            --bg-dark: #0f0f0f;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: #e5e5e5;
+            font-family: 'Newsreader', serif;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .nav-label {
+            font-family: 'Cinzel', serif;
+        }
+
+        /* Geometric Pattern Bar */
+        .geo-border {
+            width: 100%;
+            height: 20px;
+            background-image: linear-gradient(45deg, #b91c1c 25%, transparent 25%), 
+                              linear-gradient(-45deg, #b91c1c 25%, transparent 25%), 
+                              linear-gradient(45deg, transparent 75%, #ca8a04 75%), 
+                              linear-gradient(-45deg, transparent 75%, #ca8a04 75%);
+            background-size: 20px 20px;
+            opacity: 0.8;
+            margin-bottom: 2rem;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+
+        /* Section Visibility Management */
+        .content-section {
+            display: none;
+            min-height: 100vh;
+        }
+        
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        #landing-page {
+            display: block;
+        }
+
+        #landing-page.hidden {
+            display: none;
+        }
+
+        /* Medicine Wheel Grid */
+        .wheel-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .wheel-card {
+            position: relative;
+            height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border: 4px solid #262626;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            overflow: hidden;
+        }
+
+        .wheel-card:hover {
+            transform: scale(1.02);
+            border-color: white;
+            z-index: 10;
+        }
+
+        .wheel-east { background-color: var(--color-east); color: #2a1b00; }
+        .wheel-south { background-color: var(--color-south); color: #fee2e2; }
+        .wheel-west { background-color: var(--color-west); color: #f4f4f5; border-color: #52525b; }
+        .wheel-north { background-color: var(--color-north); color: #1c1917; }
+
+        /* Typography Utilities */
+        .drop-cap::first-letter {
+            float: left;
+            font-size: 3.5rem;
+            line-height: 0.8;
+            font-weight: bold;
+            margin-right: 0.5rem;
+            margin-top: 0.2rem;
+        }
+
+        /* SVG Feather Animation */
+        .feather-icon {
+            opacity: 0.3;
+            transition: opacity 0.3s ease;
+        }
+        .wheel-card:hover .feather-icon {
+            opacity: 1;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="fixed top-0 w-full z-50 bg-black/90 backdrop-blur border-b border-white/10 h-16 flex items-center justify-between px-6">
+        <div class="flex items-center gap-3 cursor-pointer" onclick="showSection('landing-page')">
+            <!-- Simple SVG Feather Icon -->
+            <svg class="h-6 w-6 text-red-600" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M20.56 3.34a1 1 0 0 0-1-.08l-2.06.68a12 12 0 0 0-7.3 15.7l1.43-1.43a1 1 0 0 1 1.42 0 1 1 0 0 1 0 1.42l-2.6 2.6a1 1 0 0 1-1.42 0l-.34-.34a12 12 0 0 0 11.23-18.17.93.93 0 0 0-.36-.38zm-6.2 13.92a9.92 9.92 0 0 1-5.1-10.74l1.45.48a8 8 0 0 0 4.2 9.71z"/>
+            </svg>
+            <span class="font-bold tracking-widest uppercase text-sm md:text-base text-white">The Lava Beds Tragedy</span>
+        </div>
+        <button onclick="showSection('landing-page')" class="text-xs uppercase tracking-widest text-zinc-400 hover:text-white transition-colors">Return to Wheel</button>
+    </header>
+
+    <!-- LANDING PAGE -->
+    <main id="landing-page" class="pt-24 px-4 pb-12 min-h-screen">
+        <div class="max-w-4xl mx-auto text-center fade-in">
+            <div class="geo-border"></div>
+            
+            <h1 class="text-5xl md:text-7xl font-black mb-4 tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-red-600 via-yellow-600 to-stone-200">
+                MODOC WAR
+            </h1>
+            
+            <p class="text-xl md:text-2xl text-zinc-400 italic mb-12 max-w-2xl mx-auto">
+                "The lava beds remember what history tried to forget: the war was never about land. It was about extinction."
+            </p>
+
+            <!-- Abstract Box -->
+            <div class="bg-zinc-900 border border-zinc-800 p-8 mb-16 text-left relative overflow-hidden shadow-2xl">
+                <div class="absolute -right-10 -top-10 text-white/5 pointer-events-none">
+                    <svg width="200" height="200" viewBox="0 0 24 24" fill="currentColor"><path d="M20.56 3.34a1 1 0 0 0-1-.08l-2.06.68a12 12 0 0 0-7.3 15.7l1.43-1.43a1 1 0 0 1 1.42 0 1 1 0 0 1 0 1.42l-2.6 2.6a1 1 0 0 1-1.42 0l-.34-.34a12 12 0 0 0 11.23-18.17.93.93 0 0 0-.36-.38z"/></svg>
+                </div>
+                <h3 class="text-red-500 uppercase tracking-[0.2em] font-bold text-sm mb-4">The Untold History</h3>
+                <p class="text-lg leading-relaxed text-zinc-300">
+                    The Modoc War of 1872–1873 was not a "battle." It was the final, desperate stand of 53 warriors protecting their families against an American military machine bent on their total erasure. This archive exposes the state-sponsored atrocities, the "paper genocide" of the Yahooskin people, and the betrayal that stained the Lava Beds with blood.
+                </p>
+            </div>
+
+            <!-- Navigation Grid -->
+            <h3 class="text-xs uppercase tracking-[0.4em] text-zinc-500 mb-6">Select a Direction to Begin</h3>
+            <div class="wheel-grid">
+                
+                <!-- EAST -->
+                <div class="wheel-card wheel-east" onclick="showSection('east')">
+                    <span class="text-xs font-bold uppercase tracking-[0.3em] mb-2 opacity-70">East</span>
+                    <h2 class="text-2xl font-bold">Beginnings</h2>
+                    <p class="text-sm opacity-90 mt-2 font-sans">The Land & The People</p>
+                </div>
+
+                <!-- SOUTH -->
+                <div class="wheel-card wheel-south" onclick="showSection('south')">
+                    <span class="text-xs font-bold uppercase tracking-[0.3em] mb-2 opacity-70">South</span>
+                    <h2 class="text-2xl font-bold">Conflict</h2>
+                    <p class="text-sm opacity-90 mt-2 font-sans">Invasion & Resistance</p>
+                </div>
+
+                <!-- WEST -->
+                <div class="wheel-card wheel-west" onclick="showSection('west')">
+                    <span class="text-xs font-bold uppercase tracking-[0.3em] mb-2 opacity-70">West</span>
+                    <h2 class="text-2xl font-bold">Tragedy</h2>
+                    <p class="text-sm opacity-90 mt-2 font-sans">Betrayal & Execution</p>
+                </div>
+
+                <!-- NORTH -->
+                <div class="wheel-card wheel-north" onclick="showSection('north')">
+                    <span class="text-xs font-bold uppercase tracking-[0.3em] mb-2 opacity-70">North</span>
+                    <h2 class="text-2xl font-bold">Legacy</h2>
+                    <p class="text-sm opacity-90 mt-2 font-sans">Exile & Survival</p>
+                </div>
+
+            </div>
+            
+            <div class="mt-12 text-zinc-600 text-xs uppercase tracking-widest">
+                Scroll down for detailed report
+            </div>
+        </div>
+    </main>
+
+    <!-- EAST CONTENT -->
+    <section id="east" class="content-section bg-yellow-600 text-yellow-50">
+        <div class="max-w-3xl mx-auto py-24 px-6">
+            <div class="border-b-4 border-yellow-800 mb-8 pb-4">
+                <span class="block text-sm font-bold uppercase tracking-[0.4em] text-yellow-900 mb-2">East</span>
+                <h1 class="text-5xl font-bold text-yellow-950">The Indigenous Landscape</h1>
+            </div>
+
+            <article class="prose prose-xl prose-yellow text-yellow-950 font-medium">
+                <h3 class="text-2xl font-bold uppercase tracking-widest mt-12 mb-4">1.1 The Modoc (Mo'dokni)</h3>
+                <p class="drop-cap mb-6">
+                    The Modoc people, or <em>Mo'dokni</em>, inhabited the southern reaches of the basin, a landscape dominated by Tule Lake, the Lost River, and the formidable lava flows. Their territory encompassed approximately 5,000 square miles. They identified simply as <em>maklaks</em>—"the people." Spiritually, the Modoc lived in a world alive with power. The landscape itself was a testament to the creator, <em>Kumookumpts</em>, who was believed to dwell in the very lava beds that would become their final fortress.
+                </p>
+
+                <h3 class="text-2xl font-bold uppercase tracking-widest mt-12 mb-4">1.2 The Yahooskin: The Erased People</h3>
+                <p class="mb-6">
+                    Perhaps the most misunderstood group is the Yahooskin. Often misclassified as "Snakes" in army reports, the Yahooskin were, in fact, a band of Northern Paiute. The inclusion of the Yahooskin in the Klamath Treaty of 1864 was an act of administrative convenience and erasure. This act of <strong>"paper genocide"</strong> stripped the Yahooskin of their distinct political existence, forcing them onto a reservation with tribes they did not share a language or culture with.
+                </p>
+
+                <h3 class="text-2xl font-bold uppercase tracking-widest mt-12 mb-4">2.2 The Ben Wright Massacre</h3>
+                <div class="bg-yellow-900/10 p-6 border-l-4 border-yellow-900 my-8">
+                    <p class="italic font-bold">"A war of extermination will continue to be waged between the races until the Indian race becomes extinct." — Peter Burnett, First Governor of California, 1851</p>
+                </div>
+                <p>
+                    The Ben Wright Massacre of 1852 stands as the definitive psychological turning point. Ben Wright, a notorious "Indian Hunter," invited the Modoc to a feast, ostensibly to negotiate a truce. When the village was asleep, Wright and his men opened fire, killing 41 to 80 Modoc men, women, and children. Among the dead was the father of Kintpuash (Captain Jack). This treachery taught the Modoc a fatal lesson: <span class="font-bold underline">The white flag is a lie.</span>
+                </p>
+            </article>
+
+            <button onclick="showSection('landing-page')" class="mt-16 px-8 py-4 border-2 border-yellow-900 text-yellow-900 uppercase font-bold tracking-widest hover:bg-yellow-900 hover:text-white transition-colors">Return to Wheel</button>
+        </div>
+    </section>
+
+    <!-- SOUTH CONTENT -->
+    <section id="south" class="content-section bg-red-800 text-red-50">
+        <div class="max-w-3xl mx-auto py-24 px-6">
+            <div class="border-b-4 border-red-950 mb-8 pb-4">
+                <span class="block text-sm font-bold uppercase tracking-[0.4em] text-red-200 mb-2">South</span>
+                <h1 class="text-5xl font-bold text-white">Conflict & Resistance</h1>
+            </div>
+
+            <article class="prose prose-xl text-red-100">
+                <h3 class="text-2xl font-bold uppercase tracking-widest mt-12 mb-4 text-white">3.1 Structural Violence</h3>
+                <p class="drop-cap mb-6">
+                    Life on the Klamath Reservation was a slow death. U.S. Indian Agents were corrupt, diverting food supplies for profit. Faced with starvation, Captain Jack declared, "I do not want my men to be slaves for these Indians," and in 1870, led a band off the reservation to return to their ancestral homes on the Lost River.
+                </p>
+
+                <h3 class="text-2xl font-bold uppercase tracking-widest mt-12 mb-4 text-white">4.1 The Outbreak: Nov 29, 1872</h3>
+                <p class="mb-6">
+                    The war began with a dawn raid by the U.S. Army. Simultaneously, a vigilante group of "Citizens" attacked a separate Modoc camp, firing indiscriminately and killing women and children. This atrocity—often omitted from history books—drove Hooker Jim’s band to retaliate against settlers before retreating to the Lava Beds.
+                </p>
+
+                <h3 class="text-2xl font-bold uppercase tracking-widest mt-12 mb-4 text-white">4.2 The Stronghold</h3>
+                <p class="mb-6">
+                    The Lava Beds (<em>Ktai' Tala</em>) were a natural fortress. Here, <strong>53 warriors</strong> protected about 150 women and children against over 1,000 U.S. soldiers armed with howitzers. In the First Battle of the Stronghold, the spiritual leader Curley Headed Doctor raised a heavy fog. The Army fired blindly into the mist, killing their own men. They suffered 37 casualties; not a single Modoc was killed. It was a humiliation for the United States military machine.
+                </p>
+            </article>
+
+            <button onclick="showSection('landing-page')" class="mt-16 px-8 py-4 border-2 border-white text-white uppercase font-bold tracking-widest hover:bg-white hover:text-red-900 transition-colors">Return to Wheel</button>
+        </div>
+    </section>
+
+    <!-- WEST CONTENT -->
+    <section id="west" class="content-section bg-zinc-900 text-zinc-300">
+        <div class="max-w-3xl mx-auto py-24 px-6">
+            <div class="border-b-4 border-white/20 mb-8 pb-4">
+                <span class="block text-sm font-bold uppercase tracking-[0.4em] text-zinc-500 mb-2">West</span>
+                <h1 class="text-5xl font-bold text-white">Tragedy & Betrayal</h1>
+            </div>
+
+            <article class="prose prose-xl text-zinc-400">
+                <h3 class="text-2xl font-bold uppercase tracking-widest mt-12 mb-4 text-white">5.1 The Assassination</h3>
+                <p class="drop-cap mb-6">
+                    Trapped in the Stronghold, the Modoc leadership fractured. Warriors mocked Captain Jack as a "woman" for wanting peace. Fearing another Ben Wright Massacre (poisoned food or ambush), Jack capitulated to the war party. On Good Friday, April 11, 1873, during a peace parley, Captain Jack shouted <em>"Ut-wih-kutt!"</em> ("All ready!") and shot General Canby dead. It was a desperate, fatal miscalculation that doomed them.
+                </p>
+
+                <h3 class="text-2xl font-bold uppercase tracking-widest mt-12 mb-4 text-white">6.3 The Ultimate Betrayal</h3>
+                <p class="mb-6">
+                    As the Army siege tightened, denying the families water, the very men who goaded Jack into violence—Hooker Jim and his band—surrendered. In a despicable turn, they agreed to become "Modoc Bloodhounds" for the U.S. Army, hunting down their own leader in exchange for amnesty.
+                </p>
+
+                <div class="bg-black p-8 border border-red-900/50 mt-8">
+                    <h3 class="text-red-500 font-bold uppercase mb-2">Specimen No. 225,070</h3>
+                    <p>
+                        Captain Jack was captured on June 1, 1873. He and three others were hanged. But the horror did not end at the gallows. Army medical personnel <strong>decapitated the corpses</strong>. Captain Jack’s skull was shipped to Washington D.C. and cataloged as a biological curiosity, treated as a museum object rather than a human being for over a century.
+                    </p>
+                </div>
+            </article>
+
+            <button onclick="showSection('landing-page')" class="mt-16 px-8 py-4 border-2 border-zinc-500 text-zinc-300 uppercase font-bold tracking-widest hover:bg-white hover:text-black transition-colors">Return to Wheel</button>
+        </div>
+    </section>
+
+    <!-- NORTH CONTENT -->
+    <section id="north" class="content-section bg-stone-200 text-stone-900">
+        <div class="max-w-3xl mx-auto py-24 px-6">
+            <div class="border-b-4 border-stone-400 mb-8 pb-4">
+                <span class="block text-sm font-bold uppercase tracking-[0.4em] text-stone-500 mb-2">North</span>
+                <h1 class="text-5xl font-bold text-stone-900">Exile & Legacy</h1>
+            </div>
+
+            <article class="prose prose-xl text-stone-800">
+                <h3 class="text-2xl font-bold uppercase tracking-widest mt-12 mb-4">8.1 The Cattle Car Horror</h3>
+                <p class="drop-cap mb-6">
+                    The war was over, but the punishment had just begun. The surviving 153 Modoc—mostly widows and orphans—were chained and loaded into unventilated cattle cars. They were transported across the country to Oklahoma, displayed at stops to gawking crowds like circus animals.
+                </p>
+
+                <h3 class="text-2xl font-bold uppercase tracking-widest mt-12 mb-4">8.2 The Genocide of Neglect</h3>
+                <p class="mb-6">
+                    Dumped on a barren patch of land in Quapaw territory with no resources, the exiles began to die. Between 1873 and 1879, <strong>54 of the 153 exiles died</strong> due to starvation and disease. That is a death rate of over 33% in six years—a statistic that rivals the worst concentration camps of the 20th century.
+                </p>
+
+                <h3 class="text-2xl font-bold uppercase tracking-widest mt-12 mb-4">9.1 The Return</h3>
+                <p class="mb-6">
+                    The exile officially ended in 1909, allowing some to return to Oregon, though many stayed in Oklahoma. In 1984, the Smithsonian finally repatriated the remains of Captain Jack and his lieutenants. They were returned to the Lava Beds, finally at rest in the land they died to protect.
+                </p>
+            </article>
+
+            <button onclick="showSection('landing-page')" class="mt-16 px-8 py-4 border-2 border-stone-900 text-stone-900 uppercase font-bold tracking-widest hover:bg-stone-900 hover:text-white transition-colors">Return to Wheel</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-12 text-center text-zinc-600 text-sm">
+        <div class="geo-border mb-8"></div>
+        <p>&copy; 2024 Modoc History Project. Honoring the People of the Tule.</p>
+    </footer>
+
+    <script>
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(s => s.classList.remove('active'));
+            
+            const landing = document.getElementById('landing-page');
+            
+            if (sectionId === 'landing-page') {
+                landing.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                landing.classList.add('hidden');
+                const activeSection = document.getElementById(sectionId);
+                if (activeSection) {
+                    activeSection.classList.add('active');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            }
+        }
+    </script>
+</body>
+</html>
